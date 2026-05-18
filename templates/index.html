@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My AI Agent</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+        }
+        #chat {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 400px;
+            overflow-y: auto;
+        }
+        .user { color: blue; }
+        .bot { color: green; }
+    </style>
+</head>
+<body>
+
+<h2>My AI Agent</h2>
+
+<div id="chat"></div>
+
+<input id="input" type="text" style="width:80%;">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+async function sendMessage() {
+    let input = document.getElementById("input");
+    let chat = document.getElementById("chat");
+
+    let message = input.value;
+    chat.innerHTML += "<div class='user'><b>You:</b> " + message + "</div>";
+
+    input.value = "";
+
+    let response = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: message})
+    });
+
+    let data = await response.json();
+
+    chat.innerHTML += "<div class='bot'><b>AI:</b> " + data.reply + "</div>";
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
